@@ -1,7 +1,8 @@
 import { useContext, useState } from "react";
 import { Navigate, useLocation } from "react-router";
-import { AuthContext } from '../contexts/authContext';
+import { AuthContext } from "../contexts/authContext";
 import { Link } from "react-router";
+import { Container, Typography, TextField, Button, Stack } from "@mui/material";
 
 const LoginPage = () => {
     const context = useContext(AuthContext);
@@ -23,20 +24,43 @@ const LoginPage = () => {
     }
 
     return (
-        <>
-            <h2>Login page</h2>
-            <p>You must log in to view the protected pages </p>
-            <input id="username" placeholder="user name" onChange={e => {
-                setUserName(e.target.value);
-            }}></input><br />
-            <input id="password" type="password" placeholder="password" onChange={e => {
-                setPassword(e.target.value);
-            }}></input><br />
-            {/* Login web form  */}
-            <button onClick={login}>Log in</button>
-            <p>Not Registered?
-                <Link to="/signup">Sign Up!</Link></p>
-        </>
+        <Container maxWidth="xs" sx={{ mt: 4, textAlign: "center" }}>
+            <Stack spacing={2}>
+                <Typography variant="h4">
+                    Login page
+                </Typography>
+
+                <Typography>
+                    You must log in to view the protected pages
+                </Typography>
+
+                <TextField
+                    id="username"
+                    label="User name"
+                    onChange={e => {
+                        setUserName(e.target.value);
+                    }}
+                />
+
+                <TextField
+                    id="password"
+                    label="Password"
+                    type="password"
+                    onChange={e => {
+                        setPassword(e.target.value);
+                    }}
+                />
+
+                <Button variant="contained" onClick={login}>
+                    Log in
+                </Button>
+
+                <Typography>
+                    Not Registered? {" "}
+                    <Link to="/signup">Sign Up!</Link>
+                </Typography>
+            </Stack>
+        </Container>
     );
 };
 
