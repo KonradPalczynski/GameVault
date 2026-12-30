@@ -17,14 +17,14 @@ const Header = () => {
             to="/"
             sx={{ color: "inherit", textDecoration: "none", fontWeight: "bold" }}
           >
-            Tasky
+            GameVault
           </Typography>
 
           <Box component="nav" sx={{ display: "flex", gap: 3 }}>
             {context.isAuthenticated ? (
               <>
                 <Button color="inherit" component={Link} to="/tasks">
-                  Tasks
+                  My Games
                 </Button>
                 <Button color="inherit" component={Link} to="/profile">
                   Profile
@@ -46,7 +46,7 @@ const Header = () => {
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           {context.isAuthenticated ? (
             <>
-              <Typography>Welcome {context.userName}!</Typography>
+              <Typography>Welcome to GameVault! {context.userName}!</Typography>
               <Button
                 color="inherit"
                 variant="outlined"

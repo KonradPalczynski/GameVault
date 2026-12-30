@@ -97,7 +97,7 @@ function TasksPage() {
       </Container>
       {/* End Task Card Grid */}
 
-      {/* Footer - Add Task Form */}
+      {/* Footer - Add Game Form */}
       <Container
         component="footer"
         sx={{

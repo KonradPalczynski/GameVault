@@ -19,7 +19,7 @@ const AddTaskForm = (props) => {
                     required
                     id="outlined-required"
                     name="title"
-                    label="Task Title"
+                    label="Game Title"
                     slotProps={{ inputLabel: { shrink: true } }}
                     onChange={(event) => props.change(event)}
                 />
@@ -56,7 +56,7 @@ const AddTaskForm = (props) => {
                 <TextField
                     name="description"
                     id="outlined-multiline-static"
-                    label="Task Details"
+                    label="Game Description"
                     slotProps={{ inputLabel: { shrink: true } }}
                     multiline
                     rows={4}
@@ -75,7 +75,7 @@ const AddTaskForm = (props) => {
                         width: '95%'
                     }}
                 >
-                    Add Task
+                    Add Game
                 </Button>
             </div>
         </Box>

@@ -10,7 +10,7 @@ const StartPage = () => {
         <Container sx={{ textAlign: 'center' }}>
             {context.isAuthenticated ? (
                 <Typography variant="h6">
-                    Welcome {context.userName}! View your <Link to="/tasks">Tasks</Link> or your <Link to="/profile">Profile</Link>.
+                    Welcome to GameVault, {context.userName}! View your <Link to="/tasks">game collection</Link> or your <Link to="/profile">Profile</Link>.
                 </Typography>
             ) : (
                 <Typography variant="h6">
