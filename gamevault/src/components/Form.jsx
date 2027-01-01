@@ -3,7 +3,7 @@ import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 
-const AddTaskForm = (props) => {
+const AddGameForm = (props) => {
 
     return (
         <Box
@@ -104,4 +104,4 @@ const AddTaskForm = (props) => {
     )
 };
 
-export default AddTaskForm;
+export default AddGameForm;

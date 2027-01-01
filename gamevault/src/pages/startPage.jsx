@@ -10,11 +10,11 @@ const StartPage = () => {
         <Container sx={{ textAlign: 'center' }}>
             {context.isAuthenticated ? (
                 <Typography variant="h6">
-                    Welcome to GameVault, {context.userName}! View your <Link to="/tasks">game collection</Link> or your <Link to="/profile">Profile</Link>.
+                    Welcome to GameVault, {context.userName}! View your <Link to="/games">game collection</Link> or your <Link to="/profile">Profile</Link>.
                 </Typography>
             ) : (
                 <Typography variant="h6">
-                    <Link to="/login">Login</Link> or <Link to="/signup">Signup</Link> to create tasks!
+                    <Link to="/login">Login</Link> or <Link to="/signup">Signup</Link> to create games!
                 </Typography>
             )}
         </Container>

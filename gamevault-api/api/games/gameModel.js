@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const Schema = mongoose.Schema;
 
-const TaskSchema = new Schema({
+const GameSchema = new Schema({
   title: { type: String, required: true },
   description:  String ,
 
@@ -22,7 +22,7 @@ const ratingValidator = (rating) => {
   return Number.isInteger(rating) && rating >= 1 && rating <= 10;
 };
 
-TaskSchema.path("rating").validate(ratingValidator, "Rating must be a whole number between 1 and 10");
+GameSchema.path("rating").validate(ratingValidator, "Rating must be a whole number between 1 and 10");
 
 
-export default mongoose.model('Game', TaskSchema);
+export default mongoose.model('Game', GameSchema);

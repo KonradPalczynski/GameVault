@@ -8,7 +8,7 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 
-const Task = (props) => {
+const Game = (props) => {
 
     return (
         <Grid
@@ -97,7 +97,7 @@ const Task = (props) => {
                         variant="contained"
                         size="small"
                         color="error"
-                        onClick={props.deleteTask}
+                        onClick={props.deleteGame}
                     >
                         Delete
                     </Button>
@@ -109,4 +109,4 @@ const Task = (props) => {
 
 }
 
-export default Task;
+export default Game;
