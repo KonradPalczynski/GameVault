@@ -18,8 +18,9 @@ function TasksPage() {
   const [formState, setFormState] = useState({
     title: "",
     description: "",
-    deadline: "",
-    priority: "Low"
+    platform: "PC",
+    genre: "Action Adventure",
+    rating: 5
   });
 
   //console.log(formState);
@@ -49,12 +50,15 @@ function TasksPage() {
       case "description":
         form.description = event.target.value;
         break;
-      case "deadline":
-        form.deadline = event.target.value;
+      case "platform":
+        form.platform = event.target.value;
         break;
-      case "priority":
-        form.priority = event.target.value;
+      case "genre":
+        form.genre = event.target.value;
         break;
+      case "rating":
+        form.rating = Number(event.target.value);
+        break;  
       default:
         form = formState;
     }
@@ -85,9 +89,10 @@ function TasksPage() {
             <Task
               title={task.title}
               description={task.description}
-              deadline={task.deadline}
+              platform={task.platform}
+              genre={task.genre}
+              rating={task.rating}
               done={task.done}
-              priority={task.priority}
               key={task._id}
               markDone={() => doneHandler(index)}
               deleteTask={() => deleteHandler(index)}

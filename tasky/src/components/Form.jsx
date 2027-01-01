@@ -3,7 +3,6 @@ import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 
-
 const AddTaskForm = (props) => {
 
     return (
@@ -28,28 +27,50 @@ const AddTaskForm = (props) => {
             <div>
                 <TextField
                     required
-                    name="deadline"
-                    label="Deadline"
+                    name="platform"
+                    label="Platform"
+                    select
+                    defaultValue="PC"
                     slotProps={{ inputLabel: { shrink: true } }}
-                    type="date"
                     onChange={(event) => props.change(event)}
-                />
+                >
+                    <MenuItem value="PC">PC</MenuItem>
+                    <MenuItem value="PlayStation">PlayStation</MenuItem>
+                    <MenuItem value="Xbox">Xbox</MenuItem>
+                    <MenuItem value="Nintendo Switch">Nintendo Switch</MenuItem>
+                    <MenuItem value="Other">Other</MenuItem>
+                </TextField>
             </div>
 
             <div>
                 <TextField
                     required
                     select
-                    name="priority"
-                    label="Priority"
-                    defaultValue={"Low"}
+                    name="genre"
+                    label="Genre"
+                    defaultValue={"Action Adventure"}
                     slotProps={{ inputLabel: { shrink: true } }}
                     onChange={(event) => props.change(event)}
                 >
-                    <MenuItem key={"Low"} value={"Low"}> Low </MenuItem>
-                    <MenuItem key={"Medium"} value={"Medium"}> Medium </MenuItem>
-                    <MenuItem key={"High"} value={"High"}> High </MenuItem>
+                    <MenuItem value="Action Adventure">Action Adventure</MenuItem>
+                    <MenuItem value="RPG">RPG</MenuItem>
+                    <MenuItem value="Sports">Sports</MenuItem>
+                    <MenuItem value="Shooter">Shooter</MenuItem>
+                    <MenuItem value="Strategy">Strategy</MenuItem>
+                    <MenuItem value="Other">Other</MenuItem>
                 </TextField>
+            </div>
+
+            <div>
+                <TextField
+                    required
+                    name="rating"
+                    label="Rating (1-10)"
+                    type="number"
+                    defaultValue={5}
+                    slotProps={{ inputLabel: { shrink: true }, htmlInput: {min: 1, max: 10, step: 1} }}
+                    onChange={(event) => props.change(event)}
+                />
             </div>
 
             <div>

@@ -44,7 +44,7 @@ const Task = (props) => {
                             variant="subtitle2"
                             color="text.primary"
                         >
-                            Due: {props.deadline}
+                            Platform: {props.platform}
                         </Typography>
                     </Box>
 
@@ -57,14 +57,16 @@ const Task = (props) => {
                         }}
                     >
                         <Chip
-                            label={props.priority}
+                            label={props.genre}
                             sx={{
-                                backgroundColor: 
-                                    props.priority === "Low" ? 'green' :
-                                    props.priority === "Medium" ? 'goldenrod' : 'red'
+                                backgroundColor: "white"
                             }}
                         />
                     </Box>
+
+                    <Typography>
+                        Rating: {props.rating}/10
+                    </Typography>
 
                     <Typography
                         component="p"
@@ -88,7 +90,7 @@ const Task = (props) => {
                         color="success"
                         onClick={props.markDone}
                     >
-                        Done
+                        {props.done ? "Mark Incomplete" : "Complete"}
                     </Button>
 
                     <Button
