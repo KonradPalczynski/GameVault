@@ -14,6 +14,9 @@ router.get('/', async (req, res) => {
 
 // Get a user's games
 router.get('/user/:uid', async (req, res) => {
+    if (req.params.uid !== String(req.user._id)) {
+        return res.status(403).json({ msg: "Access denied"});
+    }
     const games = await Game.find({ userId: `${req.params.uid}`});
     res.status(200).json(games);
 });
@@ -29,22 +32,33 @@ router.post('/', asyncHandler(async (req, res) => {
 
 
 // Update Game
-router.put('/:id', async (req, res) => {
-    if (req.body._id) delete req.body._id;
+router.put('/:id', asyncHandler( async (req, res) => {
+    const updates = {
+        title: req.body.title,
+        description: req.body.description,
+        platform: req.body.platform,
+        genre: req.body.genre,
+        rating: req.body.rating,
+        done: req.body.done
+    };
+    
     const result = await Game.updateOne({
         _id: req.params.id,
-    }, req.body);
+        userId: req.user._id
+    }, updates, { runValidators: true});
+
     if (result.matchedCount) {
         res.status(200).json({ code:200, msg: 'Game Updated Successfully' });
     } else {
         res.status(404).json({ code: 404, msg: 'Unable to find Game' });
     }
-});
+}));
 
 // delete Game
 router.delete('/:id', async (req, res) => {
     const result = await Game.deleteOne({
         _id: req.params.id,
+        userId: req.user._id
     });
     if (result.deletedCount) {
         res.status(204).json();
